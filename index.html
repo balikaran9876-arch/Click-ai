@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Click AI</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;margin:0;padding:15px}
+#chat{height:70vh;overflow:auto}
+.msg{background:#222;padding:12px;border-radius:12px;margin:10px 0;white-space:pre-wrap}
+.me{background:#005c4b;text-align:right}
+input{width:75%;padding:15px;border-radius:10px;border:0;font-size:16px}
+button{padding:15px;border:0;border-radius:10px;background:#00c853;color:#fff;font-size:16px}
+</style>
+</head>
+<body>
+<h2>🔥 Click AI 🔥</h2>
+<div id="chat"><div class="msg">Namaste bhai! Main tera AI hu. Kuch bhi puch!</div></div>
+<input id="q" placeholder="Yaha likho...">
+<button onclick="ask()">Bhejo</button>
+<script>
+async function ask(){
+let q=document.getElementById('q'),c=document.getElementById('chat');
+if(!q.value)return;
+c.innerHTML+='<div class="msg me">'+q.value+'</div>';
+let t=q.value;q.value='';
+c.innerHTML+='<div class="msg" id="wait">Soch raha hu...</div>';
+let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(t));
+let a=await r.text();
+document.getElementById('wait').innerText=a;
+c.scrollTop=c.scrollHeight;
+}
+</script>
+</body>
+</html>
